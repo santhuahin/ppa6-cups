@@ -1,5 +1,5 @@
 use std::{
-    fs::File,
+    fs::{File, OpenOptions},
     io::{Read, Write},
     path::{Path, PathBuf},
     time::Duration,
@@ -21,7 +21,7 @@ impl FileBackend {
 
 	/// Open a USB printing device.
 	pub fn open(path: &Path) -> Result<Self> {
-                let file = File::open(path)?;
+                let file = OpenOptions::new().read(true).write(true).open(path)?;
                 Ok(Self {
                         file
                 })
@@ -37,15 +37,10 @@ impl Backend for FileBackend {
 
 	fn recv(&mut self, buf: &mut [u8], _timeout: Duration) -> anyhow::Result<usize> {
                 // TODO: timeout
-                let mut nr = 0;
-                while nr < buf.len() {
-                        let n = self.file.read(&mut buf[nr..])?;
-                        if n == 0 {
-                            break;
-                        }
-                        nr += n;
-                }
-		Ok(nr)
+                // A single read: device files return short responses,
+                // so waiting for a full buffer would block forever.
+                let n = self.file.read(buf)?;
+		Ok(n)
 	}
 }
 
