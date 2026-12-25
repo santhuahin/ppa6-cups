@@ -99,7 +99,7 @@
 
 *OpenUI *PPA6Feed/Feed Paper After Job: PickOne
 *OrderDependency: 30 AnySetup *PPA6Feed
-*DefaultPPA6Feed: 25mm
+*DefaultPPA6Feed: 15mm
 *PPA6Feed None/None: "<</cupsInteger1 0>>setpagedevice"
 *PPA6Feed 10mm/10 mm: "<</cupsInteger1 80>>setpagedevice"
 *PPA6Feed 15mm/15 mm: "<</cupsInteger1 120>>setpagedevice"

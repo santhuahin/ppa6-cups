@@ -119,7 +119,7 @@ Set these in the print dialog, in the CUPS web UI, or with `lp -o` / `lpoptions 
 | Option              | Values                                         | Default          |
 |---------------------|------------------------------------------------|------------------|
 | `PPA6Concentration` | `PrinterDefault`, `Light`, `Normal`, `Dark`    | `PrinterDefault` |
-| `PPA6Feed`          | `None`, `10mm`, `15mm`, `20mm`, `25mm`, `30mm`, `40mm`, `50mm` | `25mm` |
+| `PPA6Feed`          | `None`, `10mm`, `15mm`, `20mm`, `25mm`, `30mm`, `40mm`, `50mm` | `15mm` |
 | `PPA6Trim`          | `True`, `False`                                | `True`           |
 | `PPA6Shading`       | `Dither` (photos, graphics), `Threshold` (sharp text) | `Dither`  |
 
