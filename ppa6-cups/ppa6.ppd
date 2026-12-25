@@ -10,6 +10,7 @@
 *%   cupsInteger1  rows to feed after the job
 *%   cupsInteger2  trim blank rows at the end of each page (0/1)
 *%   cupsInteger3  shading (0 = dither, 1 = threshold)
+*%   cupsInteger4  trim blank rows at the start of each page (0/1)
 *%
 *FormatVersion: "4.3"
 *FileVersion: "0.1.0"
@@ -44,6 +45,7 @@
 *PageSize w136h425/48 x 150 mm (58 mm roll): "<</PageSize[136.2 425.2]/ImagingBBox null>>setpagedevice"
 *PageSize w136h567/48 x 200 mm (58 mm roll): "<</PageSize[136.2 566.9]/ImagingBBox null>>setpagedevice"
 *PageSize w136h842/48 x 297 mm (58 mm roll): "<</PageSize[136.2 841.9]/ImagingBBox null>>setpagedevice"
+*PageSize w136h2835/48 mm continuous roll (1 m max): "<</PageSize[136.2 2834.6]/ImagingBBox null>>setpagedevice"
 *CloseUI: *PageSize
 
 *OpenUI *PageRegion: PickOne
@@ -54,6 +56,7 @@
 *PageRegion w136h425/48 x 150 mm (58 mm roll): "<</PageSize[136.2 425.2]/ImagingBBox null>>setpagedevice"
 *PageRegion w136h567/48 x 200 mm (58 mm roll): "<</PageSize[136.2 566.9]/ImagingBBox null>>setpagedevice"
 *PageRegion w136h842/48 x 297 mm (58 mm roll): "<</PageSize[136.2 841.9]/ImagingBBox null>>setpagedevice"
+*PageRegion w136h2835/48 mm continuous roll (1 m max): "<</PageSize[136.2 2834.6]/ImagingBBox null>>setpagedevice"
 *CloseUI: *PageRegion
 
 *DefaultImageableArea: w136h283
@@ -62,6 +65,7 @@
 *ImageableArea w136h425/48 x 150 mm (58 mm roll): "0 0 136.2 425.2"
 *ImageableArea w136h567/48 x 200 mm (58 mm roll): "0 0 136.2 566.9"
 *ImageableArea w136h842/48 x 297 mm (58 mm roll): "0 0 136.2 841.9"
+*ImageableArea w136h2835/48 mm continuous roll (1 m max): "0 0 136.2 2834.6"
 
 *DefaultPaperDimension: w136h283
 *PaperDimension w136h142/48 x 50 mm (58 mm roll): "136.2 141.7"
@@ -69,6 +73,7 @@
 *PaperDimension w136h425/48 x 150 mm (58 mm roll): "136.2 425.2"
 *PaperDimension w136h567/48 x 200 mm (58 mm roll): "136.2 566.9"
 *PaperDimension w136h842/48 x 297 mm (58 mm roll): "136.2 841.9"
+*PaperDimension w136h2835/48 mm continuous roll (1 m max): "136.2 2834.6"
 
 *% Custom lengths, e.g. -o media=Custom.136.2x400 (points) or Custom.48x120mm.
 *VariablePaperSize: True
@@ -116,6 +121,13 @@
 *PPA6Trim True/Yes: "<</cupsInteger2 1>>setpagedevice"
 *PPA6Trim False/No: "<</cupsInteger2 0>>setpagedevice"
 *CloseUI: *PPA6Trim
+
+*OpenUI *PPA6TrimTop/Skip Blank Space at Top of Page: Boolean
+*OrderDependency: 30 AnySetup *PPA6TrimTop
+*DefaultPPA6TrimTop: False
+*PPA6TrimTop True/Yes: "<</cupsInteger4 1>>setpagedevice"
+*PPA6TrimTop False/No: "<</cupsInteger4 0>>setpagedevice"
+*CloseUI: *PPA6TrimTop
 
 *OpenUI *PPA6Shading/Shading: PickOne
 *OrderDependency: 30 AnySetup *PPA6Shading

@@ -103,6 +103,7 @@ The driver's paper sizes are therefore 48 mm wide:
 | 48 x 50 mm (58 mm roll)    | labels, short notes             |
 | 48 x 100 mm (58 mm roll)   | default                         |
 | 48 x 150 / 200 / 297 mm    | longer documents                |
+| 48 mm continuous roll      | content-length printing, see below |
 | Custom                     | any length, e.g. `-o media=Custom.48x120mm` |
 
 **Choose one of these paper sizes in the application** (and small margins) for readable output.
@@ -112,6 +113,30 @@ so normal-sized text becomes too small to read.
 With *Skip Blank Space at End of Page* on (the default), empty space at the bottom of each
 page is not printed, so a short note on a 297 mm page uses only as much paper as it needs.
 
+### Continuous roll
+
+To print like a receipt printer, using exactly as much paper as the content needs,
+with no gaps between pages, choose the **48 mm continuous roll** paper size and turn on
+**Skip Blank Space at Top of Page**:
+
+```sh
+lp -d PeriPage-A6 -o media=w136h2835 -o PPA6TrimTop=True notes.txt
+```
+
+The roll size is a 1 m long page; the blank part below the content is not printed.
+Applications lay out up to 1 m per page; anything longer continues on the next page,
+which with both trim options on prints straight after the first with no gap.
+For longer single pages use a custom size, up to 5 m: `-o media=Custom.48x2000mm`.
+
+To make this the printer's normal behaviour:
+
+```sh
+sudo lpadmin -p PeriPage-A6 -o PageSize-default=w136h2835 -o PPA6TrimTop-default=True
+```
+
+Some applications have their own page setup that ignores the printer default; pick the
+roll size there too.
+
 ### Driver options
 
 Set these in the print dialog, in the CUPS web UI, or with `lp -o` / `lpoptions -p <queue> -o`:
@@ -120,7 +145,8 @@ Set these in the print dialog, in the CUPS web UI, or with `lp -o` / `lpoptions 
 |---------------------|------------------------------------------------|------------------|
 | `PPA6Concentration` | `PrinterDefault`, `Light`, `Normal`, `Dark`    | `PrinterDefault` |
 | `PPA6Feed`          | `None`, `10mm`, `15mm`, `20mm`, `25mm`, `30mm`, `40mm`, `50mm` | `15mm` |
-| `PPA6Trim`          | `True`, `False`                                | `True`           |
+| `PPA6Trim`          | `True`, `False` (skip blank space at the end of each page) | `True` |
+| `PPA6TrimTop`       | `True`, `False` (skip blank space at the top of each page) | `False` |
 | `PPA6Shading`       | `Dither` (photos, graphics), `Threshold` (sharp text) | `Dither`  |
 
 `PPA6Feed` is how far the paper is pushed out after the job, so the last printed line

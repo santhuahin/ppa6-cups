@@ -39,6 +39,8 @@ const OPT_FEED: usize = 1;
 const OPT_TRIM: usize = 2;
 /// 0 = dither, 1 = hard threshold.
 const OPT_THRESHOLD: usize = 3;
+/// 1 = don't print blank rows at the start of each page.
+const OPT_TRIM_TOP: usize = 4;
 
 /// Maps log records to CUPS message prefixes on stderr.
 /// Informational messages from the `ppa6` library are demoted to debug,
@@ -258,6 +260,7 @@ fn print_raster(printer: &mut Printer, input: impl Read, job: &mut Job) -> Resul
 /// Convert a page to the printer's 1-bit format (1 = black, MSB = leftmost dot).
 fn render(page: Page) -> Vec<u8> {
     let trim = page.integers[OPT_TRIM] != 0;
+    let trim_top = page.integers[OPT_TRIM_TOP] != 0;
     let threshold = page.integers[OPT_THRESHOLD] != 0;
 
     let mut img = GrayImage::from_raw(page.width, page.height, page.pixels)
@@ -292,13 +295,21 @@ fn render(page: Page) -> Vec<u8> {
         })
         .collect();
 
+    let row = WIDTH as usize / 8;
     if trim {
-        let row = WIDTH as usize / 8;
         let rows = pixels
             .chunks(row)
             .rposition(|r| r.iter().any(|&b| b != 0))
             .map_or(0, |last| last + 1);
         pixels.truncate(rows * row);
+    }
+
+    if trim_top {
+        let rows = pixels
+            .chunks(row)
+            .position(|r| r.iter().any(|&b| b != 0))
+            .unwrap_or(pixels.len() / row);
+        pixels.drain(..rows * row);
     }
 
     pixels
