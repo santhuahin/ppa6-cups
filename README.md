@@ -119,9 +119,13 @@ Set these in the print dialog, in the CUPS web UI, or with `lp -o` / `lpoptions 
 | Option              | Values                                         | Default          |
 |---------------------|------------------------------------------------|------------------|
 | `PPA6Concentration` | `PrinterDefault`, `Light`, `Normal`, `Dark`    | `PrinterDefault` |
-| `PPA6Feed`          | `None`, `Short` (12 mm), `Long` (24 mm)        | `Short`          |
+| `PPA6Feed`          | `None`, `10mm`, `15mm`, `20mm`, `25mm`, `30mm`, `40mm`, `50mm` | `25mm` |
 | `PPA6Trim`          | `True`, `False`                                | `True`           |
 | `PPA6Shading`       | `Dither` (photos, graphics), `Threshold` (sharp text) | `Dither`  |
+
+`PPA6Feed` is how far the paper is pushed out after the job, so the last printed line
+clears the tear bar. If the end of your prints still gets torn off, pick a larger value
+and make it the queue's default (see *Changing the defaults* below).
 
 `PPA6Concentration` maps to the printer's concentration levels 0, 1 and 2;
 `PrinterDefault` leaves the printer's current setting unchanged.
@@ -129,7 +133,14 @@ Set these in the print dialog, in the CUPS web UI, or with `lp -o` / `lpoptions 
 Example:
 
 ```sh
-lp -d PeriPage-A6 -o media=Custom.48x80mm -o PPA6Shading=Threshold -o PPA6Feed=Long receipt.pdf
+lp -d PeriPage-A6 -o media=Custom.48x80mm -o PPA6Shading=Threshold -o PPA6Feed=30mm receipt.pdf
+```
+
+### Changing the defaults
+
+```sh
+sudo lpadmin -p PeriPage-A6 -o PPA6Feed-default=30mm     # for everyone
+lpoptions -p PeriPage-A6 -o PPA6Feed=30mm                # just for you
 ```
 
 ## How the CUPS driver works

@@ -172,10 +172,12 @@ fn run(args: &[String]) -> Result<()> {
         print_raster(&mut printer, BufReader::new(input), &mut job)?;
     }
 
-    if job.feed > 0 {
-        printer
-            .push(job.feed.min(255) as u8)
-            .context("cannot feed paper")?;
+    // The printer feeds at most 255 rows per command.
+    let mut feed = job.feed;
+    while feed > 0 {
+        let n = feed.min(255);
+        printer.push(n as u8).context("cannot feed paper")?;
+        feed -= n;
     }
 
     log::info!("Printed {} page(s)", job.pages);
