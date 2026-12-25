@@ -1,0 +1,16 @@
+[package]
+name = "ppa6-cups"
+version = "0.1.0"
+edition = "2021"
+license = "ISC"
+description = "CUPS backend for PeriPage A6 printers"
+
+[[bin]]
+name = "ppa6"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.95"
+image = "0.25.5"
+log = "0.4.25"
+ppa6.workspace = true

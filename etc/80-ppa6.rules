@@ -1,2 +1,3 @@
 # udev rules for PeriPage A6
-SUBSYSTEM=="usb", ATTR{idVendor}=="09c5", ATTR{idProduct}=="0200", MODE="0666"
+# The lp group lets the CUPS backend reach the printer; uaccess lets the logged-in user run ppa6-print.
+SUBSYSTEM=="usb", ATTR{idVendor}=="09c5", ATTR{idProduct}=="0200", MODE="0660", GROUP="lp", TAG+="uaccess"

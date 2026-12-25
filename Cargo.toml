@@ -2,7 +2,8 @@
 resolver = "2"
 members = [
 	"ppa6",
-	"ppa6-print"
+	"ppa6-print",
+	"ppa6-cups"
 ]
 
 [workspace.dependencies]

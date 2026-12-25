@@ -847,6 +847,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ppa6-cups"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "image",
+ "log",
+ "ppa6",
+]
+
+[[package]]
 name = "ppa6-print"
 version = "0.1.0"
 dependencies = [

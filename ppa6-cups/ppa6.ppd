@@ -1,0 +1,128 @@
+*PPD-Adobe: "4.3"
+*%
+*% PPD for the PeriPage A6 thermal printer, for use with the "ppa6" CUPS backend.
+*%
+*% CUPS renders jobs to 8-bit grayscale raster at 203 dpi; the backend dithers it
+*% and sends it to the printer. The printable width is 384 dots (48 mm) on 58 mm paper.
+*%
+*% Driver options are passed to the backend in the raster page header:
+*%   cupsInteger0  concentration (0 = printer default, 1-3 = level 0-2)
+*%   cupsInteger1  rows to feed after the job
+*%   cupsInteger2  trim blank rows at the end of each page (0/1)
+*%   cupsInteger3  shading (0 = dither, 1 = threshold)
+*%
+*FormatVersion: "4.3"
+*FileVersion: "0.1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "PPA6.PPD"
+*Manufacturer: "PeriPage"
+*Product: "(PeriPage A6)"
+*ModelName: "PeriPage A6"
+*ShortNickName: "PeriPage A6"
+*NickName: "PeriPage A6, ppa6 driver"
+*1284DeviceID: "MFG:PeriPage;MDL:A6;"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+*cupsVersion: 2.4
+*cupsManualCopies: True
+*cupsModelNumber: 0
+*cupsLanguages: "en"
+*cupsFilter: "application/vnd.cups-raster 0 -"
+
+*OpenUI *PageSize/Paper Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: w136h283
+*PageSize w136h142/48 x 50 mm (58 mm roll): "<</PageSize[136.2 141.7]/ImagingBBox null>>setpagedevice"
+*PageSize w136h283/48 x 100 mm (58 mm roll): "<</PageSize[136.2 283.5]/ImagingBBox null>>setpagedevice"
+*PageSize w136h425/48 x 150 mm (58 mm roll): "<</PageSize[136.2 425.2]/ImagingBBox null>>setpagedevice"
+*PageSize w136h567/48 x 200 mm (58 mm roll): "<</PageSize[136.2 566.9]/ImagingBBox null>>setpagedevice"
+*PageSize w136h842/48 x 297 mm (58 mm roll): "<</PageSize[136.2 841.9]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: w136h283
+*PageRegion w136h142/48 x 50 mm (58 mm roll): "<</PageSize[136.2 141.7]/ImagingBBox null>>setpagedevice"
+*PageRegion w136h283/48 x 100 mm (58 mm roll): "<</PageSize[136.2 283.5]/ImagingBBox null>>setpagedevice"
+*PageRegion w136h425/48 x 150 mm (58 mm roll): "<</PageSize[136.2 425.2]/ImagingBBox null>>setpagedevice"
+*PageRegion w136h567/48 x 200 mm (58 mm roll): "<</PageSize[136.2 566.9]/ImagingBBox null>>setpagedevice"
+*PageRegion w136h842/48 x 297 mm (58 mm roll): "<</PageSize[136.2 841.9]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: w136h283
+*ImageableArea w136h142/48 x 50 mm (58 mm roll): "0 0 136.2 141.7"
+*ImageableArea w136h283/48 x 100 mm (58 mm roll): "0 0 136.2 283.5"
+*ImageableArea w136h425/48 x 150 mm (58 mm roll): "0 0 136.2 425.2"
+*ImageableArea w136h567/48 x 200 mm (58 mm roll): "0 0 136.2 566.9"
+*ImageableArea w136h842/48 x 297 mm (58 mm roll): "0 0 136.2 841.9"
+
+*DefaultPaperDimension: w136h283
+*PaperDimension w136h142/48 x 50 mm (58 mm roll): "136.2 141.7"
+*PaperDimension w136h283/48 x 100 mm (58 mm roll): "136.2 283.5"
+*PaperDimension w136h425/48 x 150 mm (58 mm roll): "136.2 425.2"
+*PaperDimension w136h567/48 x 200 mm (58 mm roll): "136.2 566.9"
+*PaperDimension w136h842/48 x 297 mm (58 mm roll): "136.2 841.9"
+
+*% Custom lengths, e.g. -o media=Custom.136.2x400 (points) or Custom.48x120mm.
+*VariablePaperSize: True
+*MaxMediaWidth: "136.2"
+*MaxMediaHeight: "14400"
+*HWMargins: 0 0 0 0
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"
+*ParamCustomPageSize Width: 1 points 36 136.2
+*ParamCustomPageSize Height: 2 points 36 14400
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 0
+
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 20 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 DPI: "<</HWResolution[203 203]/cupsBitsPerColor 8/cupsColorOrder 0/cupsColorSpace 18>>setpagedevice"
+*CloseUI: *Resolution
+
+*OpenUI *PPA6Concentration/Print Darkness: PickOne
+*OrderDependency: 30 AnySetup *PPA6Concentration
+*DefaultPPA6Concentration: PrinterDefault
+*PPA6Concentration PrinterDefault/Printer Default: "<</cupsInteger0 0>>setpagedevice"
+*PPA6Concentration Light/Light: "<</cupsInteger0 1>>setpagedevice"
+*PPA6Concentration Normal/Normal: "<</cupsInteger0 2>>setpagedevice"
+*PPA6Concentration Dark/Dark: "<</cupsInteger0 3>>setpagedevice"
+*CloseUI: *PPA6Concentration
+
+*OpenUI *PPA6Feed/Feed Paper After Job: PickOne
+*OrderDependency: 30 AnySetup *PPA6Feed
+*DefaultPPA6Feed: Short
+*PPA6Feed None/None: "<</cupsInteger1 0>>setpagedevice"
+*PPA6Feed Short/12 mm: "<</cupsInteger1 96>>setpagedevice"
+*PPA6Feed Long/24 mm: "<</cupsInteger1 192>>setpagedevice"
+*CloseUI: *PPA6Feed
+
+*OpenUI *PPA6Trim/Skip Blank Space at End of Page: Boolean
+*OrderDependency: 30 AnySetup *PPA6Trim
+*DefaultPPA6Trim: True
+*PPA6Trim True/Yes: "<</cupsInteger2 1>>setpagedevice"
+*PPA6Trim False/No: "<</cupsInteger2 0>>setpagedevice"
+*CloseUI: *PPA6Trim
+
+*OpenUI *PPA6Shading/Shading: PickOne
+*OrderDependency: 30 AnySetup *PPA6Shading
+*DefaultPPA6Shading: Dither
+*PPA6Shading Dither/Dithered (photos and graphics): "<</cupsInteger3 0>>setpagedevice"
+*PPA6Shading Threshold/Sharp black and white (text): "<</cupsInteger3 1>>setpagedevice"
+*CloseUI: *PPA6Shading
+
+*DefaultFont: Courier
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.006S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
